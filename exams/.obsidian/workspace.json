@@ -1,0 +1,218 @@
+{
+  "main": {
+    "id": "02ebe382d71317fb",
+    "type": "split",
+    "children": [
+      {
+        "id": "08ceb7ddc222354f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "369637e4202f6f33",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Server Programming/quiz_1/SWE4537_Study_Guide.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "SWE4537_Study_Guide"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "d12db600001efe6c",
+    "type": "split",
+    "children": [
+      {
+        "id": "2d30ee04d52d9e99",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "edcd4454d6935b38",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "f9187984915e06bf",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "9494b544d0c2e630",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "right": {
+    "id": "d2acef39ea10d809",
+    "type": "split",
+    "children": [
+      {
+        "id": "ce19fefac2053f54",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "332d50c20c90e8ce",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Server Programming/quiz_1/SWE4537_Study_Guide.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "bcab2b080ef5a62c",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Server Programming/quiz_1/SWE4537_Study_Guide.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "38a600357fe7c8fd",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "fe413a3a17c677d2",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "4093d907ff739489",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Server Programming/quiz_1/SWE4537_Study_Guide.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "369637e4202f6f33",
+  "lastOpenFiles": [
+    "Index.md",
+    "Server Programming/quiz_1/SWE4537_Study_Guide.md",
+    "Subjects/SWE 4537 - Server Programming.md",
+    "Subjects/CSE 4501 - Operating Systems.md",
+    "Subjects/MATH 4543 - Numerical Methods.md",
+    "Subjects/CSE 4553 - Machine Learning.md",
+    "Subjects/SWE 4501 - Design Patterns.md",
+    "Welcome.md",
+    "Subjects",
+    "Untitled.md",
+    "Server Programming/quiz_1/images/L2-27-27.jpg",
+    "Server Programming/quiz_1/images/L2-26-26.jpg",
+    "Server Programming/quiz_1/images/L2-25-25.jpg",
+    "Server Programming/quiz_1/images/L2-24-24.jpg",
+    "Server Programming/quiz_1/images/L2-23-23.jpg",
+    "Server Programming/quiz_1/images/L2-20-20.jpg",
+    "Server Programming/quiz_1/images/L2-18-18.jpg",
+    "Server Programming/quiz_1/images/L2-17-17.jpg",
+    "Server Programming/quiz_1/images/L2-16-16.jpg",
+    "Server Programming/quiz_1/images/L2-15-15.jpg",
+    "Server Programming/quiz_1/images",
+    "Server Programming/quiz_1",
+    "Server Programming"
+  ]
+}
