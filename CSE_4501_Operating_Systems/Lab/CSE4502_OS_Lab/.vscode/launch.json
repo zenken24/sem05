@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/zen/sem05/CSE_4501_Operating_Systems/Lab/CSE4502_OS_Lab/mcertikos/kern/lib",
+      "program": "/Users/zen/sem05/CSE_4501_Operating_Systems/Lab/CSE4502_OS_Lab/mcertikos/kern/lib/build/Debug/outDebug"
+    }
+  ]
+}
