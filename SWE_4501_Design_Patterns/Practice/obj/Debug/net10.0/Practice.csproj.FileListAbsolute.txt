@@ -1,0 +1,15 @@
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/bin/Debug/net10.0/Practice
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/bin/Debug/net10.0/Practice.deps.json
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/bin/Debug/net10.0/Practice.runtimeconfig.json
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/bin/Debug/net10.0/Practice.dll
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/bin/Debug/net10.0/Practice.pdb
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/obj/Debug/net10.0/Practice.GeneratedMSBuildEditorConfig.editorconfig
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/obj/Debug/net10.0/Practice.AssemblyInfoInputs.cache
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/obj/Debug/net10.0/Practice.AssemblyInfo.cs
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/obj/Debug/net10.0/Practice.csproj.CoreCompileInputs.cache
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/obj/Debug/net10.0/Practice.sourcelink.json
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/obj/Debug/net10.0/Practice.dll
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/obj/Debug/net10.0/refint/Practice.dll
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/obj/Debug/net10.0/Practice.pdb
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/obj/Debug/net10.0/Practice.genruntimeconfig.cache
+/Users/zen/sem05/SWE_4501_Design_Patterns/Practice/obj/Debug/net10.0/ref/Practice.dll
