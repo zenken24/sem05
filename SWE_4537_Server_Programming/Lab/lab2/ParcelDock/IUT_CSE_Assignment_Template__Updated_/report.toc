@@ -1,0 +1,25 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
+\contentsline {section}{\numberline {2}Summary of Findings}{2}{section.2}%
+\contentsline {section}{\numberline {3}Test Environment}{2}{section.3}%
+\contentsline {section}{\numberline {4}Task-by-Task Verification}{2}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Parts A to D: Setup, Tables and Connection}{2}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Part E: Core API}{3}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Part F: Verification Checklist}{3}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Part G and Submission Files}{4}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Code Description}{4}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Structure}{4}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Database Configuration}{5}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Data Models}{5}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Routes}{7}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Swagger UI Results}{11}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Creating Users}{12}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Creating and Reading Parcels}{13}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Updating a Parcel}{15}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Error Responses}{16}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Deletion}{18}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Persistence}{19}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Status Workflow and History (Part G)}{20}{subsection.6.7}%
+\contentsline {section}{\numberline {7}Remaining Limitations}{23}{section.7}%
+\contentsline {section}{\numberline {8}Part A Discussion}{23}{section.8}%
+\contentsline {section}{\numberline {9}Conclusion}{24}{section.9}%

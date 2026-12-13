@@ -325,7 +325,6 @@ class Dog : Animal                     // Dog inherits from Animal
 ```
 
 ### abstract
-
 An `abstract` class cannot be created with `new`. It exists only as a parent. Its `abstract` methods have no body, and every child **must** write them.
 
 ```csharp
@@ -448,12 +447,207 @@ new string(' ', 4);           // four spaces (useful for indenting output)
 
 ---
 
-## 16. Build Your First Pattern Program: Checklist
+# 🧪 How to Write Unit Tests in C# (Beginner Guide)
 
-Before you say a program is finished:
+A step-by-step guide to writing clean, reliable unit tests in C# with **xUnit**, tailored for CS students and Lab Exams.
 
-- [ ] `dotnet build` shows 0 errors.
-- [ ] Every `{` has a `}`.
-- [ ] Each method that returns something has a `return` on every path.
-- [ ] You never write `new` on an interface.
-- [ ] `Main` runs every case you were asked to show.
+## 1. What is a Unit Test?
+
+A **unit test** is a small piece of code that automatically checks whether a single class or method ("a unit") behaves the way you expect.
+
+Instead of manually running your program, typing inputs into the console, and reading the output every time you make a change, you run `dotnet test` and get an instant pass/fail report in seconds.
+
+## 2. Setting Up a Test Project (xUnit)
+
+Assuming you already have your main project folder (e.g., `DojoApp`), open your terminal in the parent folder and run:
+
+```
+# 1. Create the xUnit test project
+dotnet new xunit -n DojoApp.Tests
+
+# 2. Go into the test folder
+cd DojoApp.Tests
+
+# 3. Link your main project so the tests can see your classes
+dotnet add reference ../DojoApp/DojoApp.csproj
+
+# 4. Run the tests
+dotnet test
+```
+
+> ⚠️ **Important Rule:** Any class or method in your main project that you want to test **must be marked `public`**. If you leave off `public`, C# defaults to `internal` and your test project won't be able to see it!
+
+## 3. Anatomy of a Unit Test: The AAA Pattern
+
+Almost every good unit test follows the **AAA** structure:
+
+1. **Arrange:** Set up the objects, variables, and test inputs.
+    
+2. **Act:** Call the single method you want to test and store the result.
+    
+3. **Assert:** Check that the actual result matches your expected result.
+    
+
+### Example
+
+Suppose we have a simple `Calculator` class in our main project:
+
+```
+public class Calculator
+{
+    public int Add(int a, int b)
+    {
+        return a + b;
+    }
+
+    public double Divide(double a, double b)
+    {
+        if (b == 0)
+        {
+            throw new DivideByZeroException("Cannot divide by zero.");
+        }
+        return a / b;
+    }
+}
+```
+
+Here is how we test it in `CalculatorTests.cs`:
+
+```
+using System;
+using Xunit;
+
+public class CalculatorTests
+{
+    [Fact]
+    public void Add_TwoPositiveNumbers_ReturnsSum()
+    {
+        // Arrange
+        Calculator calc = new Calculator();
+
+        // Act
+        int result = calc.Add(3, 4);
+
+        // Assert
+        Assert.Equal(7, result);
+    }
+}
+```
+
+## 4. `[Fact]` vs. `[Theory]`
+
+xUnit gives you two main attributes for marking test methods:
+
+### `[Fact]` — For a single test case
+
+Use `[Fact]` when you are testing one specific scenario with fixed inputs.
+
+```
+[Fact]
+public void Divide_TenByTwo_ReturnsFive()
+{
+    Calculator calc = new Calculator();
+    double result = calc.Divide(10, 2);
+    Assert.Equal(5, result);
+}
+```
+
+### `[Theory]` — For testing multiple inputs with the same logic
+
+Use `[Theory]` along with `[InlineData(...)]` when you want to run the exact same test with several different inputs without copy-pasting code.
+
+```
+[Theory]
+[InlineData(2, 3, 5)]
+[InlineData(0, 0, 0)]
+[InlineData(-4, 4, 0)]
+public void Add_VariousNumbers_ReturnsExpectedSum(int a, int b, int expected)
+{
+    // Arrange
+    Calculator calc = new Calculator();
+
+    // Act
+    int actual = calc.Add(a, b);
+
+    // Assert
+    Assert.Equal(expected, actual);
+}
+```
+
+## 5. Essential xUnit Assertions Cheat Sheet
+
+|Assertion|What it checks|Example|
+|---|---|---|
+|`Assert.Equal(expected, actual)`|Two values are equal|`Assert.Equal(10, result);`|
+|`Assert.NotEqual(expected, actual)`|Two values are not equal|`Assert.NotEqual(0, result);`|
+|`Assert.True(condition)`|A boolean condition is `true`|`Assert.True(list.Count > 0);`|
+|`Assert.False(condition)`|A boolean condition is `false`|`Assert.False(user.IsAdmin);`|
+|`Assert.Throws<T>(() => code)`|Calling the code throws exception `T`|`Assert.Throws<DivideByZeroException>(() => calc.Divide(5, 0));`|
+|`Assert.IsType<T>(obj)`|Object is of exact type `T`|`Assert.IsType<EmailNotification>(notif);`|
+|`Assert.Contains(item, collection)`|List/string contains a specific item|`Assert.Contains("Error", logMessage);`|
+|`Assert.Single(collection)`|Collection has strictly 1 item|`Assert.Single(cart.Items);`|
+|`Assert.Empty(collection)`|Collection has 0 items|`Assert.Empty(errors);`|
+|`Assert.Null(obj)` / `Assert.NotNull(obj)`|Object is or isn't `null`|`Assert.NotNull(result);`|
+
+### Testing Exceptions Properly
+
+Notice that when testing an exception, you wrap the method call inside `() => ...` (a lambda expression) so xUnit can catch and verify it:
+
+```
+[Fact]
+public void Divide_ByZero_ThrowsDivideByZeroException()
+{
+    // Arrange
+    Calculator calc = new Calculator();
+
+    // Act & Assert
+    Assert.Throws<DivideByZeroException>(() =>
+    {
+        calc.Divide(10, 0);
+    });
+}
+```
+
+## 6. How to Make Your Code Easy to Test (Exam Tips!)
+
+Beginners often struggle to write tests because their classes are hard to inspect. Follow these three rules:
+
+### Rule 1: Return values instead of just using `Console.WriteLine`
+
+A unit test cannot easily read text printed to the console.
+
+- ❌ **Hard to test:** `public void PrintTotal() { Console.WriteLine(_total); }`
+    
+- ✅ **Easy to test:** `public decimal GetTotal() { return _total; }`
+    
+
+### Rule 2: Use "Fake" or "Spy" objects for Interfaces (Great for Observer/Strategy)
+
+If a class notifies an interface (like `IInvestor` or `IObserver`) instead of returning a value, create a simple helper class inside your test file that records what happened:
+
+```
+public class FakeObserver : IObserver
+{
+    public int TimesCalled { get; private set; }
+    public string LastMessage { get; private set; }
+
+    public void Update(string message)
+    {
+        TimesCalled += 1;
+        LastMessage = message;
+    }
+}
+```
+
+Now your test can simply check `Assert.Equal(1, fakeObserver.TimesCalled);`!
+
+### Rule 3: Name your tests clearly
+
+Use the **`MethodName_Scenario_ExpectedResult`** naming pattern:
+
+- ✅ `Withdraw_InsufficientFunds_ThrowsException`
+    
+- ✅ `CheckOut_NoDiscountCode_ReturnsFullPrice`
+    
+- ❌ `Test1` or `TestCart`
+    

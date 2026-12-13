@@ -1,0 +1,348 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Islamic University of Technology (IUT) Assignment Title Page
+% LaTeX Template, Version 1.0 (13/11/23)
+%
+% This template has been modified from:
+% https://www.overleaf.com/latex/templates/uppsala-university-template/jvjprsfnzgbj
+%
+% Original author:
+% WikiBooks (http://en.wikibooks.org/wiki/LaTeX/Title_Creation)
+% Modified by Ishmam Tashdeed to fit IUT
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[12pt]{article}
+\usepackage[english]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{url}
+\usepackage[colorlinks = true,
+            linkcolor = blue,
+            urlcolor  = blue,
+            citecolor = blue,
+            anchorcolor = blue]{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+\graphicspath{ {./images/} }
+
+\newcommand{\done}{\textcolor{codegreen}{\textbf{Done}}}
+\newcommand{\partly}{\textcolor{orange}{\textbf{Partial}}}
+\newcommand{\missing}{\textcolor{red}{\textbf{Not done}}}
+\newcommand{\unver}{\textcolor{codegray}{\textbf{Not verified}}}
+\newcommand{\pass}{\textcolor{codegreen}{\textbf{Pass}}}
+\newcommand{\fail}{\textcolor{red}{\textbf{Fail}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.25}
+
+% \shot{file}{caption}
+\newcommand{\shot}[2]{%
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.88\textwidth,height=0.43\textheight,keepaspectratio]{swagger/#1}
+        \caption{#2}
+        \label{fig:#1}
+    \end{figure}}
+
+\begin{document}
+
+\begin{titlepage}
+
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+\center
+
+\textsc{\LARGE Islamic University of Technology}\\[1.5cm]
+\includegraphics[scale=0.35]{iut_logo.png}\\[1cm]
+\textsc{\Large Server Programming Lab}\\[0.5cm]
+\textsc{\large SWE 4538}\\[0.5cm]
+
+\HRule \\[0.4cm]
+{ \huge \bfseries Lab 02: ParcelDock\\[0.2cm] \Large A Database-Backed API with FastAPI and SQLModel}\\[0.4cm]
+\HRule \\[1.5cm]
+
+\begin{minipage}{0.6\textwidth}
+    \begin{center} \large
+        \emph{Submitted by:}\\
+        Mushfeka Ferdousi\\
+        230042126
+    \end{center}
+\end{minipage}\\[2cm]
+
+{\large 1 December 2026}\\[2cm]
+
+\vfill
+
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%----------------------------------------------------------------------------------------
+\section{Introduction}
+ParcelDock is a parcel tracking platform for campus residential halls. Lab 02 replaces in-memory Python lists with PostgreSQL tables and asks for six core routes: one to create a user and five to create, list, read, update and delete parcels. The stack is FastAPI, SQLModel and PostgreSQL 16 run through Docker Compose.
+
+This report describes the code, checks every task in the handout, including the optional stretch goals, and shows the behaviour of the API in Swagger UI.
+
+\section{Summary of Findings}
+All required tasks and all four optional Part G goals are implemented. An end-to-end test script ran 51 checks against the project's Docker database setup, and all of them passed.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{L{0.62\textwidth}L{0.22\textwidth}}
+        \hline
+        \textbf{Item} & \textbf{Result} \\ \hline
+        Core routes working (of 6) & 6 \\
+        Part E tasks complete (of 5) & 5 \\
+        Part F checks passed (of 7) & 7 \\
+        Part G stretch goals complete (of 4, optional) & 4 \\
+        Required submission files present & All \\ \hline
+    \end{tabular}
+    \caption{Overall status.}
+\end{table}
+
+\section{Test Environment}
+\begin{itemize}
+    \item Python 3.13.2 in the project's virtual environment, with the exact versions in \texttt{requirements.txt} (FastAPI 0.162.2, SQLModel 0.0.48, SQLAlchemy 2.0.57, Pydantic 2.14.3, psycopg 3.3.8).
+    \item Docker 29.2.1 and PostgreSQL 16 from \texttt{docker-compose.yml}, on host port 5433.
+    \item Tests that write data used separate temporary databases in the same container, which were removed afterwards.
+    \item Screenshots were captured from Swagger UI (\texttt{/docs}) with an automated Chrome browser. To keep them readable, section headings, buttons, the request URL, response headers, example responses and the \texttt{curl} command are hidden.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+\section{Task-by-Task Verification}
+\subsection{Parts A to D: Setup, Tables and Connection}
+{\small
+\begin{longtable}{L{0.28\textwidth}L{0.12\textwidth}L{0.50\textwidth}}
+\hline
+\textbf{Task} & \textbf{Status} & \textbf{Evidence} \\ \hline
+\endhead
+A1 Recall lists & \done & Answers are in Section~\ref{sec:parta}. \\
+B1 Install Docker & \done & Docker 29.2.1. \\
+B2 Verify Docker & \done & The server responds to \texttt{docker info}; \texttt{hello-world} prints its greeting. \\
+B3 Project and packages & \done & \texttt{.venv} created from the pinned \texttt{requirements.txt}. \\
+B4 Compose file & \done & Matches the handout; host port 5433 is the permitted alternative. \\
+B5 Credentials & \done & \texttt{.env} is ignored by Git; \texttt{.env.example} holds placeholders only. \\
+B6 Start PostgreSQL & \done & Service running; \texttt{pg\_isready} reports accepting connections. \\
+B7 \texttt{database.py} & \done & Engine, table creation and per-request session. \\
+C1 \texttt{User} & \done & Unique indexed email; role defaults to \texttt{student}. \\
+C2 \texttt{Parcel} & \done & Fields, unique tracking number and foreign key confirmed in the database. \\
+C3 \texttt{ParcelEvent} & \done & Both foreign keys confirmed. \\
+D1 Startup and list & \done & Tables exist after startup; an empty database returns \texttt{[]}. \\
+D2 Request models & \done & No ID, status, pickup code or timestamp fields in the create bodies. \\
+\hline
+\end{longtable}}
+
+\subsection{Part E: Core API}
+{\small
+\begin{longtable}{L{0.28\textwidth}L{0.12\textwidth}L{0.50\textwidth}}
+\hline
+\textbf{Task} & \textbf{Status} & \textbf{Evidence} \\ \hline
+\endhead
+E1 \texttt{POST /users} & \done & 201, and 409 for a repeated email. \\
+E2 \texttt{POST /parcels} & \done & 201, 400, 404 and 409. \\
+E3 \texttt{GET} list and by ID & \done & 200, and 404 for a missing parcel. \\
+E4 \texttt{PUT /parcels/\{id\}} & \done & 404 and 409 cases pass; \texttt{updated\_at} advances; status and creation time stay unchanged. \\
+E5 \texttt{DELETE /parcels/\{id\}} & \done & 404, 409 for history or collected, success message otherwise. \\
+\hline
+\end{longtable}}
+
+\subsection{Part F: Verification Checklist}
+{\small
+\begin{longtable}{L{0.48\textwidth}L{0.12\textwidth}L{0.28\textwidth}}
+\hline
+\textbf{Check} & \textbf{Result} & \textbf{Figures} \\ \hline
+\endhead
+1. Create a user, then a parcel for that user & \pass & \ref{fig:02_user_201.png}, \ref{fig:04_parcel_201.png} \\
+2. List and read by ID; status is \texttt{registered} & \pass & \ref{fig:05_list_200.png}, \ref{fig:06_get_200.png} \\
+3. Update with PUT and verify with GET & \pass & \ref{fig:07_put_200.png}, \ref{fig:08_get_updated.png} \\
+4. Nonexistent ID gives 404 & \pass & \ref{fig:09_get_404.png} \\
+5. Duplicate tracking number is not stored & \pass & \ref{fig:10_dup_409.png} \\
+6. Delete a parcel with no history & \pass & \ref{fig:13_delete_200.png}, \ref{fig:14_deleted_404.png} \\
+7. Parcel survives a restart & \pass & \ref{fig:15_after_restart.png} \\
+\hline
+\end{longtable}}
+
+\noindent Persistence was checked after restarting the API, after stopping and starting the container, and after \texttt{docker compose down} followed by \texttt{up}.
+
+\subsection{Part G and Submission Files}
+{\small
+\begin{longtable}{L{0.28\textwidth}L{0.12\textwidth}L{0.50\textwidth}}
+\hline
+\textbf{Item} & \textbf{Status} & \textbf{Evidence} \\ \hline
+\endhead
+G1 Status updates & \done & Only the next status is accepted; skipped and backward moves give 409. \\
+G2 Event in same transaction & \done & When the event insert was forced to fail, the status change was rolled back too. \\
+G3 Event history & \done & Returned in creation order; no route edits or deletes events. \\
+G4 Status filter & \done & \texttt{?status=ready} returns only matching parcels. \\
+Source and configuration files & \done & \texttt{main.py}, \texttt{models.py}, \texttt{database.py}, \texttt{docker-compose.yml}, \texttt{.gitignore}. \\
+\texttt{.env.example}, \texttt{README.md} & \done & Present, with no real password. \\
+\hline
+\end{longtable}}
+
+%----------------------------------------------------------------------------------------
+\section{Code Description}
+\subsection{Structure}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{L{0.28\textwidth}L{0.62\textwidth}}
+        \hline
+        \textbf{File} & \textbf{Responsibility} \\ \hline
+        \texttt{docker-compose.yml} & PostgreSQL 16 service with a named volume. \\
+        \texttt{database.py} & Loads \texttt{DATABASE\_URL}, creates the engine, creates tables, supplies sessions. \\
+        \texttt{models.py} & Database tables: \texttt{User}, \texttt{Parcel}, \texttt{ParcelEvent}. \\
+        \texttt{schemas.py} & Request bodies: \texttt{UserCreate}, \texttt{ParcelCreate}, \texttt{StatusUpdate}. \\
+        \texttt{main.py} & Application startup and routes. \\ \hline
+    \end{tabular}
+    \caption{Project files.}
+\end{table}
+
+\subsection{Database Configuration}
+\lstinputlisting[caption={docker-compose.yml}]{code/docker-compose.yml}
+\lstinputlisting[language=Python, caption={database.py}]{code/database.py}
+
+The credentials come from \texttt{.env}, so no password appears in the source files. \texttt{get\_session()} is a generator dependency: FastAPI opens one session for each request and closes it afterwards. \texttt{echo=True} prints every SQL statement, which helps during the lab but should be turned off in production.
+
+\subsection{Data Models}
+\lstinputlisting[language=Python, caption={models.py}]{code/models.py}
+
+A \texttt{User} can receive many parcels (\texttt{Parcel.recipient\_id}). A \texttt{ParcelEvent} points to one parcel and to the user who acted on it. The database itself enforces the unique email, the unique tracking number and all three foreign keys.
+
+\lstinputlisting[language=Python, caption={schemas.py}]{code/schemas.py}
+
+Keeping request models separate from table models stops a client from setting protected columns. In testing, extra \texttt{id}, \texttt{status}, \texttt{pickup\_code\_hash} and \texttt{created\_at} values were silently ignored.
+
+\subsection{Routes}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{L{0.34\textwidth}L{0.16\textwidth}L{0.38\textwidth}}
+        \hline
+        \textbf{Route} & \textbf{Success} & \textbf{Errors handled} \\ \hline
+        \texttt{POST /users} & 201 & 409 duplicate email \\
+        \texttt{POST /parcels} & 201 & 400, 404, 409 \\
+        \texttt{GET /parcels} & 200 & none \\
+        \texttt{GET /parcels/\{parcel\_id\}} & 200 & 404 \\
+        \texttt{PUT /parcels/\{parcel\_id\}} & 200 & 400, 404, 409 \\
+        \texttt{DELETE /parcels/\{parcel\_id\}} & 200 & 404, 409 \\
+        \texttt{POST /parcels/\{parcel\_id\}/status} & 200 & 404, 409 \\
+        \texttt{GET /parcels/\{parcel\_id\}/events} & 200 & 404 \\ \hline
+    \end{tabular}
+    \caption{Six core routes and two Part G routes. Missing, wrongly typed or out-of-range values give 422.}
+\end{table}
+
+\lstinputlisting[language=Python, caption={main.py}]{code/main.py}
+
+Important design points:
+\begin{itemize}
+    \item \texttt{validate\_parcel\_body()} is shared by POST and PUT, so both apply the same blank-field and recipient checks.
+    \item Duplicates are checked twice: a query gives a clear message, and the database constraint catches two requests that arrive together. In a test with 10 simultaneous requests for one tracking number, one returned 201 and nine returned 409.
+    \item PUT copies only the four editable fields and then sets \texttt{updated\_at}.
+    \item DELETE refuses collected parcels and parcels with history, which preserves the audit trail.
+    \item The status route locks the parcel row, so only one of several simultaneous requests can apply a transition. In a test with eight requests, one returned 200 and seven returned 409.
+    \item The status change and its \texttt{ParcelEvent} are saved by a single commit.
+    \item \texttt{actor\_id} is sent in the request body and must be an existing user. It does not prove who is calling; authentication is a later milestone.
+    \item Parcel and recipient IDs are limited to the range of a PostgreSQL integer.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+\section{Swagger UI Results}
+\shot{01_overview.png}{All eight routes listed in Swagger UI.}
+
+\subsection{Creating Users}
+\shot{02_user_201.png}{A student user is created (201).}
+\shot{03_user_409.png}{The same email is rejected (409).}
+
+\subsection{Creating and Reading Parcels}
+\shot{04_parcel_201.png}{A parcel is created with status \texttt{registered} (201).}
+\shot{05_list_200.png}{The parcel appears in the list (200).}
+\shot{06_get_200.png}{The parcel is read by its ID (200).}
+
+\subsection{Updating a Parcel}
+\shot{07_put_200.png}{Courier and description are updated; \texttt{updated\_at} changes and \texttt{created\_at} does not (200).}
+\shot{08_get_updated.png}{A following GET confirms the change (200).}
+
+\subsection{Error Responses}
+\shot{09_get_404.png}{A nonexistent parcel ID (404).}
+\shot{10_dup_409.png}{A repeated tracking number (409).}
+\shot{11_recipient_404.png}{An unknown recipient (404).}
+\shot{12_blank_400.png}{A courier containing only spaces (400).}
+
+\subsection{Deletion}
+\shot{13_delete_200.png}{A parcel with no history is deleted (200).}
+\shot{14_deleted_404.png}{The deleted parcel is no longer returned (404).}
+
+\subsection{Persistence}
+Parcel \texttt{PKG-2027-0043} was created, then both the API and the database container were stopped and started again.
+\shot{15_after_restart.png}{The parcel is still present after the restart (200).}
+
+\subsection{Status Workflow and History (Part G)}
+\shot{16_skip_409.png}{Skipping from \texttt{registered} to \texttt{ready} is rejected (409).}
+\shot{17_status_200.png}{The next status, \texttt{in\_transit}, is accepted (200).}
+\shot{18_events_200.png}{History after a further move to \texttt{ready}, in creation order (200).}
+\shot{19_filter_200.png}{The list filtered by \texttt{?status=ready} (200).}
+\shot{20_delete_history_409.png}{A parcel with history cannot be deleted (409).}
+
+%----------------------------------------------------------------------------------------
+\section{Remaining Limitations}
+The handout's requirements are met. Extra testing of an earlier version and code reading found the following points, which concern code that has not changed since or the repository.
+
+{\small
+\begin{longtable}{L{0.40\textwidth}L{0.12\textwidth}L{0.38\textwidth}}
+\hline
+\textbf{Observation} & \textbf{Found by} & \textbf{Suggested improvement} \\ \hline
+\endhead
+A NUL character in a text field returns 500. & Test & Reject it during validation. \\
+A blank name and empty email are accepted by \texttt{POST /users}. & Test & Validate both; use \texttt{EmailStr} for email. \\
+\texttt{AYESHA@campus.edu} is accepted as a second account. & Test & Convert emails to lower case before saving. \\
+A tracking number with surrounding spaces is stored as a different parcel. & Test & Strip the value before checking and saving. \\
+Any integrity error on parcel save is reported as a duplicate tracking number. & Code reading & Inspect which constraint failed. \\
+An event added between the history check and the delete would cause an unhandled foreign-key error. & Code reading & Catch \texttt{IntegrityError} on delete and return 409. \\
+400, 404 and 409 appear as ``Undocumented'' in Swagger UI. & Test & Declare them with the \texttt{responses} argument. \\
+Parcel responses include \texttt{pickup\_code\_hash}. & Test & Allowed today; add a response schema before pickup codes are introduced. \\
+Compiled \texttt{\_\_pycache\_\_} files committed earlier are still tracked by Git, although the folder is now ignored. & Repository & Remove them from the Git index. \\ \hline
+\end{longtable}}
+
+%----------------------------------------------------------------------------------------
+\section{Part A Discussion}
+\label{sec:parta}
+\textbf{What happens to an added product when FastAPI is restarted?} A Python list lives in the memory of the server process. When the process stops, the memory is released, and the restarted application begins again with only the values written in the source code. The added product is lost.
+
+\textbf{How would a different server process access the same list?} It cannot do so directly, because each process has its own memory. The processes need shared storage outside both of them, such as PostgreSQL, which they reach through a connection. The database also stores the data on disk, so it survives restarts.
+
+%----------------------------------------------------------------------------------------
+\section{Conclusion}
+ParcelDock now stores its data in PostgreSQL and meets every required task in the handout. The six core routes behave as specified, saved records survive restarts of both the API and the database container, and the optional status workflow records an append-only history. Authentication and secure pickup codes remain for later labs.
+
+
+\end{document}

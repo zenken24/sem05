@@ -1,0 +1,15 @@
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/bin/Debug/net10.0/DojoApp
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/bin/Debug/net10.0/DojoApp.deps.json
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/bin/Debug/net10.0/DojoApp.runtimeconfig.json
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/bin/Debug/net10.0/DojoApp.dll
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/bin/Debug/net10.0/DojoApp.pdb
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/obj/Debug/net10.0/DojoApp.GeneratedMSBuildEditorConfig.editorconfig
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/obj/Debug/net10.0/DojoApp.AssemblyInfoInputs.cache
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/obj/Debug/net10.0/DojoApp.AssemblyInfo.cs
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/obj/Debug/net10.0/DojoApp.csproj.CoreCompileInputs.cache
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/obj/Debug/net10.0/DojoApp.sourcelink.json
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/obj/Debug/net10.0/DojoApp.dll
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/obj/Debug/net10.0/refint/DojoApp.dll
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/obj/Debug/net10.0/DojoApp.pdb
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/obj/Debug/net10.0/DojoApp.genruntimeconfig.cache
+/Users/zen/sem05/SWE_4501_Design_Patterns/Lab Practice/DojoApp/obj/Debug/net10.0/ref/DojoApp.dll

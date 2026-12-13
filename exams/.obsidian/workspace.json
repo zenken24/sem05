@@ -8,49 +8,20 @@
         "type": "tabs",
         "children": [
           {
-            "id": "d571f751fdac6467",
+            "id": "656f8d12690c7f68",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Design Patterns/csharp_beginner_guide.md",
+                "file": "Operating System/quiz_2.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "csharp_beginner_guide"
-            }
-          },
-          {
-            "id": "683088b57e6706d3",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Design Patterns/design_patterns_cheatsheet.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "design_patterns_cheatsheet"
-            }
-          },
-          {
-            "id": "b22ce7b31eb8f171",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Design Patterns/design_patterns_tasks_new_stories.md",
-                "mode": "preview",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "design_patterns_tasks_new_stories"
+              "title": "quiz_2"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -112,7 +83,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "d2acef39ea10d809",
@@ -128,6 +100,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "Design Patterns/csharp_beginner_guide.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -216,39 +189,53 @@
       "bases:Create new base": false
     }
   },
-  "active": "edcd4454d6935b38",
+  "active": "656f8d12690c7f68",
   "lastOpenFiles": [
+    "Design Patterns/Design_Patterns_Lab_Exam_Prep.md",
+    "Operating System/quiz_2.md",
+    "Operating System",
+    "Design Patterns/Lab_Exam_Practice_Set_Java.md",
+    "Design Patterns/Lab.zip",
+    "Design Patterns/Lab.dutmp/compression/Lab.zip",
+    "Design Patterns/Lab.dutmp/compression",
+    "Design Patterns/Lab.dutmp/Info.plist",
+    "Design Patterns/Lab.dutmp",
     "Design Patterns/design_patterns_tasks_new_stories.md",
+    "Design Patterns/quiz_2.md",
+    "Design Patterns/Lab/design_patterns_dojo_beginner_c.md",
+    "Design Patterns/design_patterns_cheatsheet.md",
+    "Design Patterns/Lab/csharp_beginner_guide.md",
+    "Design Patterns/Lab/Design Patterns & SOLID Coding Cheatsheet (C#).md",
+    "Design Patterns/Lab",
+    "Design Patterns/untitled folder",
+    "Design Patterns/csharp_beginner_guide.md",
+    "Design Patterns/Design Patterns & SOLID Coding Cheatsheet (C#).md",
+    "Design Patterns/LAB EXAM CHEATSHEET FOR EVERYTHING.md",
+    "Design Patterns/Design_Patterns_Dojo_Java.md",
+    "Machine Learning/quiz2/quiz_2.md",
+    "Software Security/quiz_1.md",
+    "Software Security/images/WEB_slide09.png",
+    "Software Security/images/SS_slide16.png",
+    "Software Security/images/SS_slide15.png",
+    "Software Security/images/SS_slide14.png",
+    "Software Security/images/WEB_slide10.png",
+    "Software Security/images/WEB_slide04.png",
+    "Software Security/images/SS_slide10.png",
+    "Software Security/images/SS_slide11.png",
+    "Software Security/images/WEB_slide11.png",
+    "Software Security/images/SS_slide07.png",
+    "Software Security/study_guide/images",
+    "Software Security/study_guide/Software_Security_Study_Guide.md",
+    "Software Security/images",
     "Poisson_Regression_Study_Notes.md",
     "Lab2_Report.md",
-    "Design Patterns/csharp_beginner_guide.md",
-    "Design Patterns/design_patterns_cheatsheet.md",
-    "Numeric Methods/Pasted image 20261122190355.png",
     "Numeric Methods/quiz_1.md",
-    "Pasted image 20261122190355.png",
     "Machine Learning/quiz_1.md",
     "Subjects/CSE 4553 - Machine Learning.md",
-    "Machine Learning/images/L2_s6.png",
-    "Machine Learning/images/L2_s39.png",
-    "Machine Learning/images/L2_s11.png",
-    "Machine Learning/images/L2_s38.png",
-    "Machine Learning/images/L2_s7.png",
-    "Machine Learning/images/L2_s5.png",
-    "Machine Learning/images/L2_s13.png",
-    "Machine Learning/images/L2_s4.png",
-    "Machine Learning/images",
-    "Machine Learning",
     "Server Programming/quiz_1/SWE4537_Study_Guide.md",
     "Index.md",
     "Subjects/SWE 4537 - Server Programming.md",
     "Subjects/CSE 4501 - Operating Systems.md",
-    "Subjects/MATH 4543 - Numerical Methods.md",
-    "Subjects/SWE 4501 - Design Patterns.md",
-    "Welcome.md",
-    "Subjects",
-    "Untitled.md",
-    "Server Programming/quiz_1/images",
-    "Server Programming/quiz_1",
-    "Server Programming"
+    "Subjects/MATH 4543 - Numerical Methods.md"
   ]
 }

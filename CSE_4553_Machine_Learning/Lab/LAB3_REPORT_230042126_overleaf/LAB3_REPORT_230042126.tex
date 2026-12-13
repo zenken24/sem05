@@ -1,0 +1,814 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------- Packages ----------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{charter}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% ---------------- Colours ----------------
+\definecolor{codebg}{HTML}{F7F7F7}
+\definecolor{codecomment}{HTML}{6A737D}
+\definecolor{codekw}{HTML}{1F4E9A}
+\definecolor{codestr}{HTML}{A33A1E}
+\definecolor{probframe}{HTML}{C0392B}
+\definecolor{probbg}{HTML}{FDF2F1}
+\definecolor{fixframe}{HTML}{1E8449}
+\definecolor{fixbg}{HTML}{EFF8F2}
+
+% ---------------- Code style ----------------
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestr},
+  backgroundcolor=\color{codebg},
+  frame=none,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=6pt, xrightmargin=6pt,
+  aboveskip=6pt, belowskip=6pt,
+  literate={→}{{$\rightarrow$}}1 {λ}{{$\lambda$}}1 {θ}{{$\theta$}}1 {≈}{{$\approx$}}1 {σ}{{$\sigma$}}1
+}
+\lstdefinestyle{out}{
+  language={},
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{white},
+  keywordstyle={}, stringstyle={}, commentstyle={}
+}
+
+% ---------------- Boxes for complications ----------------
+\newtcolorbox{problem}{enhanced, breakable, colback=probbg, colframe=probframe,
+  boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\color{probframe}, coltitle=probframe, colbacktitle=probbg,
+  title={Complication I faced}, attach title to upper={\par\smallskip}}
+\newtcolorbox{solution}{enhanced, breakable, colback=fixbg, colframe=fixframe,
+  boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\color{fixframe}, coltitle=fixframe, colbacktitle=fixbg,
+  title={How I solved it}, attach title to upper={\par\smallskip}}
+
+% ---------------- Headings ----------------
+\titleformat{\section}{\Large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+\newcommand{\taskrule}{\par\vspace{4pt}\noindent\rule{\linewidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\lbl}[1]{\textbf{#1}\ }
+
+\captionsetup[figure]{labelfont=bf, labelsep=colon, font=small}
+
+\begin{document}
+
+% =====================================================================
+% Title page
+% =====================================================================
+\begin{titlepage}
+\centering
+\vspace*{0.5cm}
+{\large\bfseries ISLAMIC UNIVERSITY OF TECHNOLOGY (IUT)\par}
+\vspace{6pt}
+{ORGANISATION OF ISLAMIC COOPERATION (OIC)\par}
+\vspace{6pt}
+{Department of Computer Science and Engineering (CSE)\par}
+\vspace{10pt}
+\rule{\linewidth}{0.5pt}
+\vspace{0.8cm}
+
+\includegraphics[width=0.22\linewidth]{figures/iut_logo.png}
+
+\vspace{1.4cm}
+{\Large\bfseries Lab Report\par}
+\vspace{8pt}
+{CSE 4554 -- Machine Learning Lab\par}
+\vspace{4pt}
+{Experiment No.\ 3\par}
+
+\vspace{1cm}
+{\Large\bfseries Submitted by\par}
+\vspace{8pt}
+Mushfeka Ferdousi\par
+\vspace{4pt}
+230042126\par
+
+\vspace{1cm}
+{\Large\bfseries Submitted to\par}
+\vspace{8pt}
+Hasan Mahmud Sir\par
+\vfill
+\end{titlepage}
+
+% =====================================================================
+% Table of contents
+% =====================================================================
+\renewcommand{\contentsname}{Table of Contents}
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Experiment No.\ 3: Logistic Regression with Regularization, Decision Trees, KNN and Naive Bayes}
+% =====================================================================
+
+\lbl{Dataset:} Iris, 150 samples, 4 numeric features (sepal length, sepal width, petal length,
+petal width, all in cm) and 3 classes (setosa, versicolor, virginica), 50 samples each.
+\lbl{Split:} 60\% train / 20\% validation / 20\% test, stratified, \texttt{random\_state=42}
+$\Rightarrow$ 90 / 30 / 30 samples, with exactly the same number of each class in every part.
+
+\lbl{How this report is written.} This was my first time writing logistic regression from
+scratch, so for every task I describe the objective, my code and its output, and then the
+\textbf{complication I ran into as a beginner} together with \textbf{how I solved it}.
+The red boxes are the problems; the green boxes are the fixes.
+
+\subsection{Results at a glance}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{7.2cm} >{\raggedright\arraybackslash}p{7cm}}
+\toprule
+\textbf{Item} & \textbf{Result} \\
+\midrule
+Sigmoid test, $z = [-10, 0, 10]$ & $[0.000045,\ 0.5,\ 0.999955]$ \\
+Cross-entropy at $\theta = 0$ & $0.6931 = \ln 2$ \\
+Binary (Virginica vs others), loss at iteration 800 (train / val) &
+No reg: 0.276 / 0.370\newline L2 ($\lambda=20$): 0.360 / 0.468\newline L1 ($\lambda=15$): 0.447 / 0.548 \\
+One-vs-All test accuracy (No reg / L2 / L1) & 0.8667 / 0.8667 / 0.8667 \\
+Decision Tree test accuracy & 0.9333 \\
+KNN ($k = 5$) test accuracy & 0.9000 \\
+Gaussian Naive Bayes test accuracy & 0.9333 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\taskrule
+% =====================================================================
+\subsection{Part 0: Data}
+% =====================================================================
+
+\subsubsection{Load, Visualize and Split the Iris Dataset}
+
+\lbl{Objective.} Load Iris, look at how the classes are separated with a pair plot, then
+split into training, validation and test sets.
+
+\lbl{Code}
+\begin{lstlisting}
+iris = load_iris()
+X = iris.data
+y = iris.target
+feature_names = iris.feature_names
+target_names = iris.target_names
+
+df_full = pd.DataFrame(X, columns=feature_names)
+df_full['species'] = [target_names[i] for i in y]
+sns.pairplot(df_full, hue='species', palette='viridis', diag_kind='kde')
+plt.suptitle("Iris Dataset - Pairwise Relationships", y=1.02, fontsize=16)
+plt.show()
+
+# Train/Val/Test Split (60/20/20)
+X_train, X_temp, y_train, y_temp = train_test_split(
+    X, y, test_size=0.4, random_state=42, stratify=y)
+X_val, X_test, y_val, y_test = train_test_split(
+    X_temp, y_temp, test_size=0.5, random_state=42, stratify=y_temp)
+\end{lstlisting}
+
+\lbl{Output}
+\begin{lstlisting}[style=out]
+Features: ['sepal length (cm)', 'sepal width (cm)', 'petal length (cm)', 'petal width (cm)']
+Classes: ['setosa' 'versicolor' 'virginica']
+Total samples: 150
+Split complete:
+Train: 90 -> [30 30 30]
+Val:   30 -> [10 10 10]
+Test:  30 -> [10 10 10]
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/cell1.png}
+\caption{Iris pairwise relationships, coloured by species}
+\end{figure}
+Figure 1 shows every pair of features. Setosa (dark purple) sits far away from the other two
+in every petal plot, so it is easy to separate. Versicolor and virginica overlap, especially
+in the sepal plots, so most mistakes later in the lab happen between these two classes.
+
+\begin{problem}
+The lab asks for three sets (60/20/20), but \texttt{train\_test\_split} only gives two. I
+couldn't figure out why it was called twice, or why the second call had \texttt{test\_size=0.5}
+when I was expecting \texttt{0.2}.
+\end{problem}
+\begin{solution}
+I worked out the numbers by hand. The first call keeps 90 samples (60\%) for training and puts
+the other 60 (40\%) aside. The second call cuts those 60 in half, so validation and test get 30
+each. Half of 40\% is 20\%, which is why it says \texttt{0.5}. I also printed the class counts,
+\texttt{[30 30 30]}, \texttt{[10 10 10]} and \texttt{[10 10 10]}, to check that
+\texttt{stratify=y} had kept the classes balanced.
+\end{solution}
+
+\taskrule
+% =====================================================================
+\subsection{Part 1: Binary Classification from Scratch (Virginica vs Others)}
+% =====================================================================
+
+\subsubsection{Task 1.1: Implement the Sigmoid Function}
+
+\lbl{Objective.} Implement $\sigma(z) = \dfrac{1}{1 + e^{-z}}$ with clipping to avoid overflow.
+
+\lbl{Code}
+\begin{lstlisting}
+def sigmoid(z):
+    z_clipped = np.clip(z, -500, 500)
+    return 1 / (1 + np.exp(-z_clipped))
+\end{lstlisting}
+
+\lbl{Output}
+\begin{lstlisting}[style=out]
+Input: [-10   0  10]
+Output: [4.50000e-05 5.00000e-01 9.99955e-01]
+Expected approx: [0.000045 0.5 0.999955]
+\end{lstlisting}
+
+\lbl{Explanation.} The sigmoid turns any score $z$ into a probability between 0 and 1.
+At $z = 0$ the model is undecided (0.5); large positive $z$ gives a value near 1 and large
+negative $z$ a value near 0.
+
+\begin{problem}
+At first I didn't see why we needed clipping, because the formula looked fine to me. Then I
+tried \texttt{sigmoid(np.array([-1000]))} without it and got
+\texttt{RuntimeWarning: overflow encountered in exp}. $e^{1000}$ is simply too big for a float.
+The output confused me too: I saw \texttt{4.50000e-05} and thought my answer was wrong.
+\end{problem}
+\begin{solution}
+I clipped $z$ to $[-500, 500]$ before passing it to \texttt{np.exp}. This doesn't really change
+the result, since $\sigma(-500)$ and $\sigma(-1000)$ are both practically 0, and $e^{500}$
+still fits in a float. As for the output, \texttt{4.50000e-05} is just scientific notation for
+0.000045, which is the expected value.
+\end{solution}
+
+\taskrule
+\subsubsection{Task 1.2: Cross-Entropy Loss (No Regularization)}
+
+\lbl{Objective.} Implement
+$J(\theta) = -\dfrac{1}{m}\displaystyle\sum_{i=1}^{m}\Big[y^{(i)}\log h^{(i)} + (1-y^{(i)})\log\big(1-h^{(i)}\big)\Big]$,
+where $h = \sigma(X\theta)$.
+
+\lbl{Code}
+\begin{lstlisting}
+def compute_cost_no_reg(X, y, theta):
+    m = len(y)
+    h = sigmoid(X @ theta)
+    epsilon = 1e-15
+    h = np.clip(h, epsilon, 1 - epsilon)
+    cost = -1/m * np.sum(y * np.log(h) + (1 - y) * np.log(1 - h))
+    return cost
+\end{lstlisting}
+
+\lbl{Output}
+\begin{lstlisting}[style=out]
+Cost with zero theta: 0.6931
+Expected ~0.6931 (ln(2)) -> correct!
+\end{lstlisting}
+
+\begin{problem}
+The task said to ``add a small epsilon to avoid \texttt{log(0)}'', but I didn't know where it
+should go. My first idea was \texttt{np.log(h + 1e-15)}. That only protects the first log,
+though. If $h$ is exactly 1, \texttt{np.log(1 - h)} is still \texttt{log(0)} and the cost
+becomes \texttt{nan}. I also had no idea why the right answer at $\theta = 0$ was exactly
+$\ln 2$.
+\end{problem}
+\begin{solution}
+I clipped $h$ itself to $[\epsilon, 1-\epsilon]$, which keeps both logs finite. Then I worked
+out the $\ln 2$ on paper. When $\theta = 0$, every $z$ is 0, so every prediction is 0.5. Each
+sample costs $-\log 0.5 = \ln 2 \approx 0.6931$ whatever its label is, so the average is
+$\ln 2$ as well. It's the cost of a model that is only guessing, which makes it a handy check.
+\end{solution}
+
+\taskrule
+\subsubsection{Task 1.3: Full Cost with L1/L2 Regularization}
+
+\lbl{Objective.} Add a penalty on the weights, without penalizing the bias $\theta_0$:
+\[
+J_{L2} = J + \frac{\lambda}{2m}\sum_{j=1}^{n}\theta_j^2,
+\qquad
+J_{L1} = J + \frac{\lambda}{m}\sum_{j=1}^{n}|\theta_j|.
+\]
+
+\lbl{Code}
+\begin{lstlisting}
+def compute_cost(X, y, theta, lambda_=0, reg_type=None):
+    cost = compute_cost_no_reg(X, y, theta)
+    m = len(y)
+    reg = 0
+    if reg_type == 'l2':
+        reg = (lambda_ / (2 * m)) * np.sum(theta[1:] ** 2)
+    elif reg_type == 'l1':
+        reg = (lambda_ / m) * np.sum(np.abs(theta[1:]))
+    return cost + reg
+\end{lstlisting}
+
+\lbl{Output}
+\begin{lstlisting}[style=out]
+L2 cost (λ=4): 0.693147 (should be close to base cost since theta≈0)
+L1 cost (λ=4): 0.693147
+\end{lstlisting}
+
+\begin{problem}
+Two things confused me here. My first version used \texttt{np.sum(theta ** 2)}, which penalizes
+the bias too. Then the test printed the same 0.693147 for L1, L2 and no regularization, and I
+thought my penalty code wasn't running at all.
+\end{problem}
+\begin{solution}
+The bias only shifts the decision boundary and doesn't make the model any more complex, so it
+shouldn't be pushed towards 0. I changed the code to \texttt{theta[1:]}, which skips the bias
+and penalizes only the feature weights. The identical numbers turned out to be correct. The
+test uses \texttt{dummy\_theta = np.zeros(5)}, and if every weight is 0 then both penalties are
+0, so all three costs have to match.
+\end{solution}
+
+\taskrule
+\subsubsection{Task 1.4: Gradient with Regularization}
+
+\lbl{Objective.} Compute $\nabla J = \frac{1}{m}X^{T}(h - y)$, then add
+$\frac{\lambda}{m}\theta_j$ (L2) or $\frac{\lambda}{m}\operatorname{sign}(\theta_j)$ (L1)
+for $j \ge 1$.
+
+\lbl{Code}
+\begin{lstlisting}
+def compute_gradient(X, y, theta, lambda_=0, reg_type=None):
+    m = len(y)
+    h = sigmoid(X @ theta)
+    grad = (X.T @ (h - y)) / m
+    if reg_type == 'l2':
+        grad[1:] += (lambda_ / m) * theta[1:]
+    elif reg_type == 'l1':
+        grad[1:] += (lambda_ / m) * np.sign(theta[1:])
+    return grad
+\end{lstlisting}
+
+\lbl{Output}
+\begin{lstlisting}[style=out]
+No reg gradient (bias term): 0.0000
+\end{lstlisting}
+
+\begin{problem}
+I didn't know how to differentiate $|\theta_j|$ because of the sharp corner at 0. Also, the
+test printed a bias gradient of exactly \texttt{0.0000}, and I was worried this meant the model
+would never learn anything.
+\end{problem}
+\begin{solution}
+The slope of $|\theta|$ is $+1$ for positive $\theta$ and $-1$ for negative $\theta$, and
+\texttt{np.sign} returns exactly that. At 0 it returns 0, so nothing is added there. For the
+zero gradient, I went back to the test data. With $\theta = 0$ every $h$ is 0.5, the labels are
+\texttt{dummy\_y = [0, 1, 0, 1]} and the bias column is all ones, so
+\[
+\tfrac{1}{4}\big[(0.5-0) + (0.5-1) + (0.5-0) + (0.5-1)\big] = \tfrac{1}{4}(0.5 - 0.5 + 0.5 - 0.5) = 0.
+\]
+Two samples pull up and two pull down by the same amount. It only happens because this small
+test is balanced. On real data the gradient isn't zero.
+\end{solution}
+
+\taskrule
+\subsubsection{Task 1.5: Gradient Descent with Loss Tracking}
+
+\lbl{Objective.} Repeat the update $\theta := \theta - \alpha\nabla J$ and record the training
+and validation cross-entropy after every iteration.
+
+\lbl{Code}
+\begin{lstlisting}
+def gradient_descent_loss_tracking(X_train, y_train, X_val, y_val, theta,
+                                   alpha, num_iters, lambda_=0, reg_type=None):
+    train_losses = []
+    val_losses = []
+    for i in range(num_iters):
+        grad = compute_gradient(X_train, y_train, theta, lambda_, reg_type)
+        theta -= alpha * grad
+
+        train_loss = compute_cost_no_reg(X_train, y_train, theta)
+        val_loss = compute_cost_no_reg(X_val, y_val, theta)
+        train_losses.append(train_loss)
+        val_losses.append(val_loss)
+
+        if i % 200 == 0:
+            print(f"Iter {i:4d} | Train Loss: {train_loss:.4f} | Val Loss: {val_loss:.4f}")
+    return theta, train_losses, val_losses
+\end{lstlisting}
+
+\begin{problem}
+I wasn't sure which cost to record, the regularized \texttt{compute\_cost} (the one being
+minimized) or \texttt{compute\_cost\_no\_reg}. I also noticed that \texttt{theta -= ...}
+changes the array I pass in, and I didn't get why Task 1.6 calls the function with
+\texttt{theta\_initial.copy()}.
+\end{problem}
+\begin{solution}
+I recorded \texttt{compute\_cost\_no\_reg} for both curves. The regularized cost has the
+penalty added on, so I couldn't have compared L1 and L2 fairly with the plain model. What I
+wanted the curves to show was how well the predictions match the labels.
+
+The \texttt{.copy()} is there because \texttt{theta -= ...} works in place and overwrites the
+array. If I had given all three models \texttt{theta\_initial} itself, the second one would
+have started where the first one finished. With a copy, each of them starts from zeros.
+\end{solution}
+
+\taskrule
+\subsubsection{Task 1.6: Train Binary Models and Plot Loss Curves}
+
+\lbl{Objective.} Train three models (no regularization, L2 with $\lambda = 20$, L1 with
+$\lambda = 15$) with $\alpha = 0.01$ for 1000 iterations and compare the loss curves.
+
+\lbl{Code (provided, run as is)}
+\begin{lstlisting}
+y_binary = (y == 2).astype(int)
+X_train_bin, X_temp_bin, y_train_bin, y_temp_bin = train_test_split(
+    X, y_binary, test_size=0.4, random_state=42, stratify=y_binary)
+X_val_bin, X_test_bin, y_val_bin, y_test_bin = train_test_split(
+    X_temp_bin, y_temp_bin, test_size=0.5, random_state=42, stratify=y_temp_bin)
+
+X_train_bias = np.c_[np.ones(X_train_bin.shape[0]), X_train_bin]
+X_val_bias = np.c_[np.ones(X_val_bin.shape[0]), X_val_bin]
+theta_initial = np.zeros(X_train_bias.shape[1])
+
+alpha, num_iters = 0.01, 1000
+lambda_l2, lambda_l1 = 20, 15
+
+theta_no, train_loss_no, val_loss_no = gradient_descent_loss_tracking(
+    X_train_bias, y_train_bin, X_val_bias, y_val_bin,
+    theta_initial.copy(), alpha, num_iters, lambda_=0)
+theta_l2, train_loss_l2, val_loss_l2 = gradient_descent_loss_tracking(
+    X_train_bias, y_train_bin, X_val_bias, y_val_bin,
+    theta_initial.copy(), alpha, num_iters, lambda_=lambda_l2, reg_type='l2')
+theta_l1, train_loss_l1, val_loss_l1 = gradient_descent_loss_tracking(
+    X_train_bias, y_train_bin, X_val_bias, y_val_bin,
+    theta_initial.copy(), alpha, num_iters, lambda_=lambda_l1, reg_type='l1')
+\end{lstlisting}
+
+\lbl{Output (losses at selected iterations)}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{No reg} & \multicolumn{2}{c}{L2 ($\lambda=20$)} & \multicolumn{2}{c}{L1 ($\lambda=15$)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Iteration & Train & Val & Train & Val & Train & Val \\
+\midrule
+0   & 0.6855 & 0.6850 & 0.6855 & 0.6850 & 0.6855 & 0.6850 \\
+200 & 0.3903 & 0.4929 & 0.4210 & 0.5151 & 0.5167 & 0.5825 \\
+400 & 0.3254 & 0.4346 & 0.3789 & 0.4838 & 0.4732 & 0.5606 \\
+600 & 0.2949 & 0.3977 & 0.3656 & 0.4725 & 0.4550 & 0.5513 \\
+800 & 0.2756 & 0.3700 & 0.3600 & 0.4676 & 0.4466 & 0.5476 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/cell18.png}
+\caption{Binary classification (Virginica vs others): training and validation loss}
+\end{figure}
+Figure 2 shows the smoothed training (blue) and validation (red) loss for the three models.
+All curves fall from about 0.69 ($\ln 2$). L2 and L1 flatten out at a higher loss than the
+unregularized model.
+
+\begin{problem}
+The notebook said I should see the unregularized model overfitting (low training loss, high
+validation loss) and L1/L2 giving a lower validation loss. I got the opposite. The
+unregularized model had the lowest validation loss (0.370 at iteration 800), while L2 (0.468)
+and L1 (0.548) were worse. I spent a long time going through my gradient and cost code because
+I was sure I had made a mistake.
+\end{problem}
+\begin{solution}
+The earlier tests had all passed, so I stopped looking for a bug and compared the numbers
+instead of just the shape of the plot. This is what I found:
+\begin{itemize}[leftmargin=14pt, itemsep=2pt]
+  \item The model is underfitting. Its validation loss is still going down at iteration 800.
+  If it were overfitting, the validation curve would start rising while the training curve kept
+  falling, and that never happens here.
+  \item It learns slowly because the features aren't normalized and $\alpha = 0.01$ is small,
+  so 1000 iterations aren't enough to reach the minimum. I had the same scale problem in Lab 2.
+  \item Regularization hurts in this case. With $m = 90$, the L2 strength is
+  $\lambda/m = 20/90 \approx 0.22$ per weight, which is a lot. It pulls the weights towards 0
+  before the model has even fitted the data, so both losses stay higher.
+\end{itemize}
+L1 and L2 did shrink the model, as the higher training loss shows. But this small, simple
+dataset wasn't overfitting to begin with, so they had nothing to fix and the validation loss
+didn't improve. The gap between training and validation loss is about the same for all three
+models (0.09 to 0.11).
+\end{solution}
+
+\taskrule
+% =====================================================================
+\subsection{Part 2: Multiclass One-vs-All Classification}
+% =====================================================================
+
+\subsubsection{Studying the Provided Training Function}
+
+\lbl{Objective.} Understand how \texttt{train\_ova\_mc} trains one binary classifier per class
+and stores the results.
+
+\lbl{Code (provided, key part)}
+\begin{lstlisting}
+def train_ova_mc(lambda_=0, reg_type=None, name="Model"):
+    theta_matrix = np.zeros((n_classes, n_features))
+    for c in range(n_classes):
+        y_bin_train = (y_train == c).astype(int)   # class c -> 1, rest -> 0
+        y_bin_val = (y_val == c).astype(int)
+        theta_init = np.zeros(n_features)
+        theta_class, t_loss, v_loss = gradient_descent_loss_tracking(
+            X_train_bias, y_bin_train, X_val_bias, y_bin_val,
+            theta_init, alpha=0.01, num_iters=1000,
+            lambda_=lambda_, reg_type=reg_type)
+        theta_matrix[c] = theta_class               # row c = classifier for class c
+        ...
+    return theta_matrix, avg_train_loss.tolist(), avg_val_loss.tolist()
+
+theta_no_mc, train_no_mc, val_no_mc = train_ova_mc(name="No Regularization")
+theta_l2_mc, train_l2_mc, val_l2_mc = train_ova_mc(lambda_=0.5, reg_type='l2', name="L2 Regularization")
+theta_l1_mc, train_l1_mc, val_l1_mc = train_ova_mc(lambda_=2.0, reg_type='l1', name="L1 Regularization")
+\end{lstlisting}
+
+\lbl{Output (no regularization, iteration 800)}
+\begin{lstlisting}[style=out]
+  → Class 0: setosa vs rest       Train Loss: 0.0711 | Val Loss: 0.0672
+  → Class 1: versicolor vs rest   Train Loss: 0.5672 | Val Loss: 0.5767
+  → Class 2: virginica vs rest    Train Loss: 0.3004 | Val Loss: 0.3052
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/cell21.png}
+\caption{One-vs-All multiclass loss curves (averaged over the three classifiers)}
+\end{figure}
+Figure 3 shows the average training and validation loss over the three binary classifiers. The
+three panels look almost the same because $\lambda = 0.5$ and $\lambda = 2.0$ are small.
+
+\begin{problem}
+Before this lab I thought a classifier just gave you a class name. I couldn't see how something
+that only knows ``1 or 0'' could choose between three flowers, or why the result was a
+$3 \times 5$ \texttt{theta\_matrix}. I was also surprised that the versicolor loss got stuck at
+around 0.57 when setosa went down to 0.07.
+\end{problem}
+\begin{solution}
+I went through the loop one class at a time. When $c = 0$, setosa is labelled 1 and everything
+else 0, and a normal binary model is trained. Its 5 numbers (1 bias and 4 weights) go into
+row 0. Versicolor then goes into row 1 and virginica into row 2, which gives 3 classifiers with
+5 parameters each.
+
+The versicolor loss made sense when I looked at Figure 1 again. Versicolor sits between the
+other two, and logistic regression can only draw one straight boundary. One line can't separate
+the middle group from the groups on both sides. Setosa is far away from the rest, so one line
+is almost enough for it.
+\end{solution}
+
+\taskrule
+\subsubsection{Task 2: Implement One-vs-All Prediction}
+
+\lbl{Objective.} For each sample, compute the probability from every class's classifier and
+return the class with the highest probability.
+
+\lbl{Code}
+\begin{lstlisting}
+def predict_ova_mc(X_bias, theta_matrix):
+    probs = sigmoid(X_bias @ theta_matrix.T)   # (n_samples, n_classes)
+    return np.argmax(probs, axis=1)
+\end{lstlisting}
+
+\lbl{Output}
+\begin{lstlisting}[style=out]
+No Regularization : Test Accuracy = 0.8667
+L2 Regularization : Test Accuracy = 0.8667
+L1 Regularization : Test Accuracy = 0.8667
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/cell24.png}
+\caption{One-vs-All confusion matrices on the test set}
+\end{figure}
+Figure 4 shows that all three One-vs-All models make exactly the same mistakes: setosa and
+virginica are 10/10 correct, but 4 of the 10 versicolor flowers are predicted as virginica.
+$26/30 = 0.8667$.
+
+\begin{problem}
+My first try was \texttt{X\_bias @ theta\_matrix}, which gave\\
+\texttt{ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0 ...
+(size 3 is different from 5)}.\\
+When I fixed that, I called \texttt{np.argmax(probs)} without an axis and got one number back
+instead of 30 predictions.
+\end{problem}
+\begin{solution}
+I printed the shapes. \texttt{X\_bias} is $(30, 5)$ and \texttt{theta\_matrix} is $(3, 5)$, so
+the inner sizes didn't match. Transposing the matrix gives
+$(30, 5) \times (5, 3) = (30, 3)$: one row per flower and one column per classifier. For
+example,
+\[
+\text{row } i = [\,P(\text{setosa}),\ P(\text{versicolor}),\ P(\text{virginica})\,] = [0.02,\ 0.41,\ 0.63] \;\Rightarrow\; \text{class } 2.
+\]
+The second problem was that \texttt{np.argmax} flattens the whole table if you don't give it an
+axis. With \texttt{axis=1} it picks the largest value in each row, so I got all 30 predictions.
+\end{solution}
+
+\begin{problem}
+I expected L1 and L2 to change the accuracy, but all three models got exactly 0.8667, with the
+same confusion matrices.
+\end{problem}
+\begin{solution}
+The penalties are tiny here ($\lambda/m = 0.5/90 \approx 0.006$ for L2 and
+$2/90 \approx 0.02$ for L1), so the weights barely change, and the curves in Figure 3 look
+almost identical. A prediction only depends on which probability is the largest, and these
+small changes weren't enough to move any test flower to another class. What really limits the
+model is the straight boundary for versicolor, and regularization can't fix that.
+\end{solution}
+
+\taskrule
+% =====================================================================
+\subsection{Part 3: Scikit-learn Models}
+% =====================================================================
+
+\subsubsection{Task 3.1: Decision Tree}
+
+\lbl{Code (provided)}
+\begin{lstlisting}
+dt = DecisionTreeClassifier(random_state=42)
+dt.fit(X_train, y_train)
+pred_dt = dt.predict(X_test)
+print("Decision Tree Accuracy:", accuracy_score(y_test, pred_dt))
+cm = confusion_matrix(y_test, pred_dt)
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues',
+            xticklabels=target_names, yticklabels=target_names)
+\end{lstlisting}
+
+\lbl{Output:} \texttt{Decision Tree Accuracy: 0.9333333333333333}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/cell28.png}
+\caption{Decision Tree confusion matrix}
+\end{figure}
+Figure 5: the tree gets every setosa and versicolor right and predicts 2 virginica as
+versicolor ($28/30$).
+
+\taskrule
+\subsubsection{Task 3.2: K-Nearest Neighbors}
+
+\lbl{Code}
+\begin{lstlisting}
+knn = KNeighborsClassifier(n_neighbors=5)
+knn.fit(X_train, y_train)
+pred_knn = knn.predict(X_test)
+print("KNN Accuracy:", accuracy_score(y_test, pred_knn))
+cm_knn = confusion_matrix(y_test, pred_knn)
+sns.heatmap(cm_knn, annot=True, fmt='d', cmap='Blues',
+            xticklabels=target_names, yticklabels=target_names)
+plt.title('KNN Confusion Matrix')
+plt.show()
+\end{lstlisting}
+
+\lbl{Output:} \texttt{KNN Accuracy: 0.9}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/cell30.png}
+\caption{KNN ($k = 5$) confusion matrix}
+\end{figure}
+Figure 6: KNN predicts 3 virginica as versicolor ($27/30$).
+
+\begin{problem}
+I thought \texttt{fit} would train KNN the way gradient descent trained my model, so I was
+confused when it finished instantly and showed no loss values.
+\end{problem}
+\begin{solution}
+I learned that KNN has no weights to learn. \texttt{fit} just stores the 90 training flowers.
+The work happens at prediction time, when it finds the 5 stored flowers closest to each test
+flower and lets them vote. If 3 of them are versicolor and 2 are virginica, the answer is
+versicolor. Near the border between those two classes the vote can go wrong, which explains the
+3 errors.
+\end{solution}
+
+\taskrule
+\subsubsection{Task 3.3: Naive Bayes}
+
+\lbl{Code}
+\begin{lstlisting}
+nb = GaussianNB()
+nb.fit(X_train, y_train)
+pred_nb = nb.predict(X_test)
+print("Naive Bayes Accuracy:", accuracy_score(y_test, pred_nb))
+cm_nb = confusion_matrix(y_test, pred_nb)
+sns.heatmap(cm_nb, annot=True, fmt='d', cmap='Blues',
+            xticklabels=target_names, yticklabels=target_names)
+plt.title('Naive Bayes Confusion Matrix')
+plt.show()
+\end{lstlisting}
+
+\lbl{Output:} \texttt{Naive Bayes Accuracy: 0.9333333333333333}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/cell32.png}
+\caption{Gaussian Naive Bayes confusion matrix}
+\end{figure}
+Figure 7: Naive Bayes predicts 2 virginica as versicolor ($28/30$), the same as the decision tree.
+
+\begin{problem}
+When I came back to the notebook later, the Kaggle session had restarted. I ran the KNN and
+Naive Bayes cells straight away and got \texttt{NameError: name 'X\_train' is not defined},
+since everything in memory was gone. I also noticed that names like \texttt{X\_train\_bias}
+were reused in Part 1 and Part 2 for different data, so running cells out of order could give
+wrong shapes without any warning.
+\end{problem}
+\begin{solution}
+I added a cell that imports the libraries again, reloads Iris and repeats the split with the
+same \texttt{random\_state=42} and \texttt{stratify}. Then I re-ran KNN and Naive Bayes and
+plotted their confusion matrices side by side. I got 0.90 and 0.9333, the same as before, so
+the fixed random state really does make the results repeatable.
+\begin{lstlisting}
+X_train, X_temp, y_train, y_temp = train_test_split(
+    X, y, test_size=0.4, random_state=42, stratify=y)
+X_val, X_test, y_val, y_test = train_test_split(
+    X_temp, y_temp, test_size=0.5, random_state=42, stratify=y_temp)
+print("Dataset successfully reloaded in memory.")
+\end{lstlisting}
+\end{solution}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/cell34.png}
+\caption{KNN and Naive Bayes confusion matrices after reloading the data}
+\end{figure}
+Figure 8 is the re-run after reloading. It is identical to Figures 6 and 7.
+
+\taskrule
+% =====================================================================
+\subsection{Comparison and Discussion}
+% =====================================================================
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lccl}
+\toprule
+\textbf{Model} & \textbf{Test accuracy} & \textbf{Correct} & \textbf{Where the errors are} \\
+\midrule
+One-vs-All (No reg / L2 / L1) & 0.8667 & 26/30 & 4 versicolor $\rightarrow$ virginica \\
+Decision Tree                 & 0.9333 & 28/30 & 2 virginica $\rightarrow$ versicolor \\
+KNN ($k=5$)                   & 0.9000 & 27/30 & 3 virginica $\rightarrow$ versicolor \\
+Gaussian Naive Bayes          & 0.9333 & 28/30 & 2 virginica $\rightarrow$ versicolor \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lbl{Observations.}
+\begin{itemize}[leftmargin=14pt, itemsep=3pt]
+  \item \textbf{Setosa is never misclassified} by any model, which matches Figure 1, where
+  setosa is clearly separated.
+  \item \textbf{All errors are between versicolor and virginica}, the two classes that overlap.
+  \item \textbf{My One-vs-All model errs in the opposite direction} (versicolor predicted as
+  virginica) from the scikit-learn models (virginica predicted as versicolor). This is because its
+  versicolor classifier is the weakest one (loss $\approx 0.57$), so its probability is rarely
+  the largest.
+  \item \textbf{The scikit-learn models do better} because they are not limited to one straight
+  boundary per class: a decision tree uses several cuts, KNN follows the local shape of the data,
+  and Naive Bayes fits a curved boundary from each class's mean and variance. My model was also
+  trained on unnormalized features with a small learning rate for only 1000 iterations, so it had
+  not fully converged.
+\end{itemize}
+
+\taskrule
+% =====================================================================
+\subsection{What I Learned as a Beginner}
+% =====================================================================
+
+\begin{itemize}[leftmargin=14pt, itemsep=3pt]
+  \item \textbf{Numerical safety matters.} Clipping $z$ in the sigmoid and clipping $h$ in the log
+  loss prevent \texttt{overflow}, \texttt{inf} and \texttt{nan} values.
+  \item \textbf{Hand-check the tests.} Several ``strange'' outputs (identical costs with and
+  without regularization, a zero bias gradient) were correct, and I only understood why after
+  working them out on paper.
+  \item \textbf{Print shapes when matrix code fails.} Most of my errors in Part 2 were shape
+  mismatches; \texttt{.T} and the right \texttt{axis} fixed them.
+  \item \textbf{Regularization is not automatically better.} It reduces overfitting, but when a
+  model is underfitting it only adds error. I should look at the curves before deciding.
+  \item \textbf{Mind in-place operations and notebook state.} \texttt{theta -= ...} changes the
+  original array, and a restarted kernel loses all variables. Using \texttt{.copy()} and a fixed
+  \texttt{random\_state} kept my results correct and reproducible.
+\end{itemize}
+
+\end{document}
